@@ -264,10 +264,10 @@
         <div class="p-4 sm:p-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-sm sm:text-base font-semibold text-white flex items-center gap-2">
-              <span>Parametric Device Matrix</span>
+              <span>TPD Product Explorer</span>
               <span id="table-badge" class="px-2 py-0.5 rounded-full text-xs font-mono bg-white/10 text-slate-300">68 devices</span>
             </h3>
-            <p class="text-xs text-slate-400 mt-0.5">Click column headers to sort • Click any row for complete feature breakdown</p>
+            <p class="text-xs text-slate-400 mt-0.5">Click any row for complete feature breakdown</p>
           </div>
           <div class="flex items-center gap-2 text-xs text-slate-400">
             <span>Sort:</span>
@@ -275,9 +275,11 @@
               <option value="default">Sheet Order</option>
               <option value="jitter-asc">Jitter: Low → High</option>
               <option value="jitter-desc">Jitter: High → Low</option>
+              <option value="outputs-asc">Outputs: Low → High</option>
               <option value="outputs-desc">Outputs: High → Low</option>
+              <option value="dplls-asc">DPLLs: Low → High</option>
               <option value="dplls-desc">DPLLs: High → Low</option>
-                          </select>
+            </select>
           </div>
         </div>
 
@@ -287,12 +289,12 @@
               <tr class="text-[11px] font-semibold uppercase tracking-wider text-slate-300 select-none">
                 <th class="py-3 px-4 w-10 text-center bg-[#0d121c]">Cmp</th>
                 <th class="py-3 px-3 bg-[#0d121c]">Part Number</th>
-                <th onclick="toggleSort('subFamily')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors bg-[#0d121c]">Family / Series ⇅</th>
-                <th onclick="toggleSort('jitterNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">Jitter (fs) ⇅</th>
-                <th onclick="toggleSort('outputsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">Outputs ⇅</th>
-                <th onclick="toggleSort('inputsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">Diff In ⇅</th>
-                <th onclick="toggleSort('dpllsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">DPLLs ⇅</th>
-                <th onclick="toggleSort('pkg')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors bg-[#0d121c]">Package ⇅</th>
+                <th class="py-3 px-3 bg-[#0d121c]">Family / Series</th>
+                <th class="py-3 px-3 text-right bg-[#0d121c]">Jitter (fs)</th>
+                <th class="py-3 px-3 text-right bg-[#0d121c]">Outputs</th>
+                <th class="py-3 px-3 text-right bg-[#0d121c]">Diff In</th>
+                <th class="py-3 px-3 text-right bg-[#0d121c]">DPLLs</th>
+                <th class="py-3 px-3 bg-[#0d121c]">Package</th>
                 <th class="py-3 px-3 text-center bg-[#0d121c]">Crystal</th>
                 <th class="py-3 px-4 bg-[#0d121c]">Notes</th>
               </tr>
@@ -517,21 +519,13 @@ function getFilteredDevices() {
   return filtered;
 }
 
-function toggleSort(field) {
-  if (state.sortField === field) {
-    state.sortAsc = !state.sortAsc;
-  } else {
-    state.sortField = field;
-    state.sortAsc = true;
-  }
-  applyFilters();
-}
-
 function sortBySelect(val) {
   if (val === 'default') { state.sortField = 'default'; state.sortAsc = true; }
   else if (val === 'jitter-asc') { state.sortField = 'jitterNum'; state.sortAsc = true; }
   else if (val === 'jitter-desc') { state.sortField = 'jitterNum'; state.sortAsc = false; }
+  else if (val === 'outputs-asc') { state.sortField = 'outputsNum'; state.sortAsc = true; }
   else if (val === 'outputs-desc') { state.sortField = 'outputsNum'; state.sortAsc = false; }
+  else if (val === 'dplls-asc') { state.sortField = 'dpllsNum'; state.sortAsc = true; }
   else if (val === 'dplls-desc') { state.sortField = 'dpllsNum'; state.sortAsc = false; }
   applyFilters();
 }
