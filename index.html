@@ -383,14 +383,7 @@ let state = {
 };
 
 function init() {
-  const subSelect = document.getElementById('subfamily-select');
-  const subs = [...new Set(DEVICES.map(d => d.subFamily))];
-  subs.forEach(s => {
-    const opt = document.createElement('option');
-    opt.value = s;
-    opt.textContent = `${s} (${DEVICES.filter(d => d.subFamily === s).length})`;
-    subSelect.appendChild(opt);
-  });
+  populateSubfamilyOptions(state.majorFamily);
 
   state.compareList = [];
   updateCompareBadge();
@@ -412,19 +405,37 @@ function getJitterColor(jitter) {
   return 'text-rose-300';
 }
 
+function populateSubfamilyOptions(majorFam) {
+  const subSelect = document.getElementById('subfamily-select');
+  const pool = majorFam === 'ALL' ? DEVICES : DEVICES.filter(d => d.majorFamily === majorFam);
+  const subs = [...new Set(pool.map(d => d.subFamily))];
+  const labelAll = majorFam === 'ALL' ? `All ${subs.length} Series` : `All ${majorFam} Series (${subs.length})`;
+  subSelect.innerHTML = `<option value="ALL">${labelAll}</option>`;
+  subs.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s;
+    opt.textContent = `${s} (${pool.filter(d => d.subFamily === s).length})`;
+    subSelect.appendChild(opt);
+  });
+  subSelect.value = 'ALL';
+}
+
 function toggleMajorFamily(fam) {
   state.majorFamily = fam;
   state.subFamily = 'ALL';
-  document.getElementById('subfamily-select').value = 'ALL';
+  populateSubfamilyOptions(fam);
+
+  const activeCls = ['bg-cyan-500/20', 'text-cyan-200', 'border-cyan-500/40'];
+  const inactiveCls = ['bg-obsidian-900', 'text-slate-400', 'hover:text-white', 'border-white/10'];
 
   document.querySelectorAll('.fam-pill').forEach(btn => {
     const isSelected = btn.getAttribute('data-fam') === fam;
     if (isSelected) {
-      btn.className = btn.className
-        .replace('bg-obsidian-900 text-slate-400 hover:text-white border-white/10', 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40');
+      btn.classList.remove(...inactiveCls);
+      btn.classList.add(...activeCls);
     } else {
-      btn.className = btn.className
-        .replace('bg-cyan-500/20 text-cyan-200 border-cyan-500/40', 'bg-obsidian-900 text-slate-400 hover:text-white border-white/10');
+      btn.classList.remove(...activeCls);
+      btn.classList.add(...inactiveCls);
     }
   });
   applyFilters();
