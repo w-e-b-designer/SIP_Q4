@@ -281,20 +281,20 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-auto max-h-[calc(100vh-11.5rem)] relative">
           <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-white/10 bg-obsidian-900/80 text-[11px] font-semibold uppercase tracking-wider text-slate-400 select-none">
-                <th class="py-3 px-4 w-10 text-center">Cmp</th>
-                <th class="py-3 px-3">Part Number</th>
-                <th onclick="toggleSort('subFamily')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors">Family / Series ⇅</th>
-                <th onclick="toggleSort('jitterNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right">Jitter (fs) ⇅</th>
-                <th onclick="toggleSort('outputsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right">Outputs ⇅</th>
-                <th onclick="toggleSort('inputsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right">Diff In ⇅</th>
-                <th onclick="toggleSort('dpllsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right">DPLLs ⇅</th>
-                <th onclick="toggleSort('pkg')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors">Package ⇅</th>
-                <th class="py-3 px-3 text-center">Crystal</th>
-                <th class="py-3 px-4">Notes</th>
+            <thead class="sticky top-0 z-20 bg-[#0d121c] shadow-[0_1px_0_0_rgba(255,255,255,0.1)]">
+              <tr class="text-[11px] font-semibold uppercase tracking-wider text-slate-300 select-none">
+                <th class="py-3 px-4 w-10 text-center bg-[#0d121c]">Cmp</th>
+                <th class="py-3 px-3 bg-[#0d121c]">Part Number</th>
+                <th onclick="toggleSort('subFamily')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors bg-[#0d121c]">Family / Series ⇅</th>
+                <th onclick="toggleSort('jitterNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">Jitter (fs) ⇅</th>
+                <th onclick="toggleSort('outputsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">Outputs ⇅</th>
+                <th onclick="toggleSort('inputsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">Diff In ⇅</th>
+                <th onclick="toggleSort('dpllsNum')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors text-right bg-[#0d121c]">DPLLs ⇅</th>
+                <th onclick="toggleSort('pkg')" class="py-3 px-3 cursor-pointer hover:text-white transition-colors bg-[#0d121c]">Package ⇅</th>
+                <th class="py-3 px-3 text-center bg-[#0d121c]">Crystal</th>
+                <th class="py-3 px-4 bg-[#0d121c]">Notes</th>
               </tr>
             </thead>
             <tbody id="table-body" class="divide-y divide-white/5 text-xs">
